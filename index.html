@@ -5,39 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Segin's Website</title>
+    <link rel="stylesheet" href="style.css">
     <style>
-        body {
-            background-color: rgb(8, 8, 8);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            font-size: 12px;
-            color: #9b9b9b;
-            font-family: monospace;
-            /* Monospace font for equal character width */
+        /* Home: big editorial hero */
+        main {
+            max-width: 860px;
         }
 
-        h1 {
-            line-height: 1.2;
-            position: relative;
-            /* For absolute positioning of cursor */
+        .hero h1 {
+            font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+            margin: 3.5rem 0 0.5rem;
         }
 
         .cursor {
-            position: absolute;
-            width: 1ch;
-            /* Width of one character */
-            height: 1.2em;
-            /* Height of line */
-            background-color: #9b9b9b;
-            animation: blink 1s steps(1) infinite;
-            left: 0;
-            /* Start at the beginning of the h1 */
-            top: 0;
-            /* Align to the top */
+            display: inline-block;
+            width: 0.5ch;
+            height: 0.85em;
+            margin-left: 0.35ch;
+            background-color: #c9c9c0;
+            vertical-align: baseline;
+            animation: blink 1.1s steps(1) infinite;
         }
 
         @keyframes blink {
@@ -45,29 +32,100 @@
                 opacity: 0;
             }
         }
+
+        .sub {
+            font-size: 1.05rem;
+            color: #9a9a90;
+            max-width: 34rem;
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 3rem;
+            margin-top: 3.5rem;
+            padding-top: 2.5rem;
+        }
+
+        .grid2 h2 {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #8a8a80;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .tags li {
+            border: 1px solid rgba(200, 210, 230, 0.25);
+            padding: 0.2rem 0.7rem;
+            font-family: 'Maple Mono NF', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+            font-size: 0.85rem;
+            color: #9a9a90;
+        }
+
+        @media (max-width: 640px) {
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
 <body>
-    <h1 data-value="Hi, I am Segin and I just wasted 10 seconds of your time.........."><span id="text"></span><span
-            class="cursor"></span></h1>
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="blog.html">Blog</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+    </nav>
+    <main>
+        <div class="hero">
+            <h1><span id="typed"></span><span class="cursor"></span></h1>
+            <p class="sub">This is my corner of the internet — a notebook that happens to be
+                public, where I write about things that interest me.</p>
+        </div>
+
+        <div class="grid2">
+            <div>
+                <h2>Interests</h2>
+                <ul class="tags">
+                    <li>tinkering</li>
+                    <li>programming</li>
+                    <li>maker</li>
+                    <li>electronics homelab</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Recent posts</h2>
+                <!-- posts:start -->
+<ul class="post-list">
+                <li>Coming soon...</li>
+            </ul><!-- posts:end -->
+            </div>
+        </div>
+    </main>
     <script>
-        const textElement = document.getElementById('text');
-        const cursor = document.querySelector('.cursor');
-        const text = textElement.parentNode.getAttribute('data-value');
-        let index = 0;
+        const typed = document.getElementById('typed');
+        const text = 'Hi, I am Segin';
+        let i = 0;
 
-        function writeText() {
-            textElement.innerText = text.slice(0, index);
-            cursor.style.left = `${index}ch`; // Move cursor position
-            index++;
-
-            if (index > text.length) {
-                index = 0;
+        function type() {
+            typed.textContent = text.slice(0, i);
+            i++;
+            if (i <= text.length) {
+                setTimeout(type, 90);
             }
         }
 
-        setInterval(writeText, 200);
+        type();
     </script>
 </body>
 
