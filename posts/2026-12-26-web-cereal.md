@@ -3,19 +3,19 @@ title: Web Cereal
 date: 2026-12-26
 ---
 
-Web Cereal is a serial monitor that runs in your browser. Plug in your board, open the page, press connect. Nothing to install.
+Just a serial monitor in the web, because I am lazy to install one on my computer. It also has some additional features that I wish other serial monitors had.
 
 Try it here: [web-cereal.segin.in](https://web-cereal.segin.in)
 
 ## Terminal
 
-See what your board is printing, and send commands back to it.
+Just a boring terminal.
 
 ![Web Cereal terminal showing logs from a board](../images/web-cereal/terminal.png)
 
 ## Plotter
 
-Sometimes a wall of numbers is hard to read. Paste a line from your log and click the number you care about.
+I hate logs, so I built this. Paste a line from your log and click the number you care about.
 
 ![Picking a number from a log line](../images/web-cereal/picker.png)
 
