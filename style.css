@@ -101,6 +101,41 @@ main {
     margin-left: 0.75rem;
 }
 
+/* ---- Project cards ---- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.card {
+    border: 1px solid rgba(200, 210, 230, 0.25);
+    padding: 1.25rem;
+    color: #9a9a90;
+}
+
+.card:hover {
+    border-color: #e06c5a;
+    color: #9a9a90;
+    text-decoration: none;
+}
+
+.card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: #7fa3d8;
+}
+
+.card:hover h2 {
+    color: #e06c5a;
+}
+
+.card p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
 /* ---- Article ---- */
 /* ---- Article content (generated from markdown) ---- */
 article pre {
@@ -122,6 +157,13 @@ article li code {
     border: 1px solid rgba(200, 210, 230, 0.12);
     padding: 0.1rem 0.4rem;
     font-size: 0.85em;
+}
+
+article img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid rgba(200, 210, 230, 0.12);
 }
 
 article blockquote {
